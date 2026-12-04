@@ -19,19 +19,19 @@ sl.title("STUDENT EXAM SCORE PREDICTOR")
 
 
 study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0)
-attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 8.0)
+attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 80.0)
 mental_health = sl.slider("Mental Health State (1-10)", 1, 10, 2)
-sleep_hours = sl.slider("Sleep Hours per Night", 0.0, 0.0, 7.0)
+sleep_hours = sl.slider("Sleep Hours per Night", 0.0, 12.0, 7.0)
 part_time_job = sl.selectbox("Part Time Job?", ["No", "Yes"])
 
 
 ptj_encoded = 1 if part_time_job == "Yes" else 0
 
 if sl.button ("Predict Exam Score"):
-    input_data = np.array([study_hours, attendance,mental_health, sleep_hours, ptj_encoded])
+    input_data = np.array([[study_hours, attendance,mental_health, sleep_hours, ptj_encoded]])
     prediction = model.predict(input_data) [0]
 
     prediction = max(0,min(100, prediction))
 
-    sl.success(f"Predicted Exam Score: {prediction}")
+    sl.success(f"Predicted Exam Score: {prediction:.2f}")
 
