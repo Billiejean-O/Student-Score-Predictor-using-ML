@@ -17,22 +17,24 @@ sl.title("STUDENT EXAM SCORE PREDICTOR")
 #part_time_job
 #exam_score
 
-sl.components.html(f"""
+js_code = """
 <script>
     const slider = document.querySelector('input[type="range"][id*="study_hours_slider"]');
-    if (slider) {{
-        slider.addEventListener('input', function() {{
-            const val = parseFloat(this.value);  // This is correct!
+    if (slider) {
+        slider.addEventListener('input', function() {
+            const val = parseFloat(this.value);
             const hours = Math.floor(val);
             const minutes = Math.round((val - hours) * 60);
             const label = this.closest('.stSlider').querySelector('.stSliderValue');
-            if (label) {{
-                label.textContent = `${{hours}}:${{minutes.toString().padStart(2, '0')}}`;
-            }}
-        }});
-    }}
+            if (label) {
+                label.textContent = hours + ':' + minutes.toString().padStart(2, '0');
+            }
+        });
+    }
 </script>
-""", height=0)
+"""
+
+sl.components.html(js_code, height=0)
 
     
 study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0, step = 0.25, key = "study_hours_slider")
