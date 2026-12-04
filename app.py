@@ -38,7 +38,7 @@ js_code = """
 """
 sl.markdown(js_code, unsafe_allow_html=True)
 
-study_hours_decimal = study_hours_minutes / 60.0
+study_hours_decimal = study_hours / 60.0
 
 attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 80.0)
 mental_health = sl.slider("Mental Health State (1-10)", 1, 10, 2)
