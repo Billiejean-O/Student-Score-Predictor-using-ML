@@ -28,7 +28,7 @@ sl.caption(f"Selected Study Time: **{hours} hours {minutes:02d} minutes**")
 # Converting minutes into decimal hours for machine learning
 study_hours = study_minutes / 60.0
 
-attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 80.0)
+attendance = sl.slider("Attendance Percentage", 0, 100, 50)
 mental_health = sl.slider("Mental Health State (1-10)", 1, 10, 2)
 sleep_hours = sl.slider("Sleep Hours per Night", 0.0, 12.0, 7.0)
 part_time_job = sl.selectbox("Part Time Job?", ["No", "Yes"])
