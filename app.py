@@ -20,18 +20,17 @@ sl.title("STUDENT EXAM SCORE PREDICTOR")
 sl.components.html(f"""
 <script>
     const slider = document.querySelector('input[type="range"][id*="study_hours_slider"]');
-    if (slider) {
+    if (slider) {{
         slider.addEventListener('input', function() {{
-            const val = parseFloat(this.value);
+            const val = parseFloat(this.value);  // This is correct!
             const hours = Math.floor(val);
             const minutes = Math.round((val - hours) * 60);
-            // Find the label element and update it
             const label = this.closest('.stSlider').querySelector('.stSliderValue');
             if (label) {{
                 label.textContent = `${{hours}}:${{minutes.toString().padStart(2, '0')}}`;
             }}
         }});
-    }
+    }}
 </script>
 """, height=0)
 
