@@ -17,7 +17,12 @@ sl.title("STUDENT EXAM SCORE PREDICTOR")
 #part_time_job
 #exam_score
 
-
+def formatting_time_to_decimal(decimal_hours):
+    #Converts decimal hours (e.g., 1.5) to '1:30
+    hours = int(decimal_hours)
+    minutes = round((decimal_hours - hours) * 60)
+    return f"{hours}:{minutes:02d}"
+    
 study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0)
 attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 80.0)
 mental_health = sl.slider("Mental Health State (1-10)", 1, 10, 2)
