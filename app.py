@@ -17,13 +17,26 @@ sl.title("STUDENT EXAM SCORE PREDICTOR")
 #part_time_job
 #exam_score
 
-def formatting_time_to_decimal(decimal_hours):
-    #Converts decimal hours (e.g., 1.5) to '1:30
-    hours = int(decimal_hours)
-    minutes = round((decimal_hours - hours) * 60)
-    return f"{hours}:{minutes:02d}"
+sl.components.html(f"""
+<script>
+    const slider = document.querySelector('input[type="range"][id*="study_hours_slider"]');
+    if (slider) {
+        slider.addEventListener('input', function() {{
+            const val = parseFloat(this.value);
+            const hours = Math.floor(val);
+            const minutes = Math.round((val - hours) * 60);
+            // Find the label element and update it
+            const label = this.closest('.stSlider').querySelector('.stSliderValue');
+            if (label) {{
+                label.textContent = `${{hours}}:${{minutes.toString().padStart(2, '0')}}`;
+            }}
+        }});
+    }
+</script>
+""", height=0)
+
     
-study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0)
+study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0, step = 0.25, key = "study_hours_slider")
 attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 80.0)
 mental_health = sl.slider("Mental Health State (1-10)", 1, 10, 2)
 sleep_hours = sl.slider("Sleep Hours per Night", 0.0, 12.0, 7.0)
