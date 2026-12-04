@@ -23,6 +23,8 @@ study_minutes = sl.slider("Study Hours per Day", min_value=0, max_value=720, val
 hours = study_minutes // 60
 minutes = study_minutes % 60
 
+sl.caption(f"Selected Study Time: **{hours} hours {minutes:02d} minutes**")
+
 # Converting minutes into decimal hours for machine learning
 study_hours = study_minutes / 60.0
 
