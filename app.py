@@ -17,6 +17,9 @@ sl.title("STUDENT EXAM SCORE PREDICTOR")
 #part_time_job
 #exam_score
 
+
+study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0, step = 0.25, key = "study_hours_slider")
+
 js_code = """
 <script>
     const slider = document.querySelector('input[type="range"][id*="study_hours_slider"]');
@@ -34,10 +37,8 @@ js_code = """
 </script>
 """
 
-sl.components.html(js_code, height=0)
+sl.markdown(js_code, unsafe_allow_html=True)
 
-    
-study_hours = sl.slider("Study Hours per Day", 0.0, 12.0, 2.0, step = 0.25, key = "study_hours_slider")
 attendance = sl.slider("Attendance Percentage", 0.0, 100.0, 80.0)
 mental_health = sl.slider("Mental Health State (1-10)", 1, 10, 2)
 sleep_hours = sl.slider("Sleep Hours per Night", 0.0, 12.0, 7.0)
